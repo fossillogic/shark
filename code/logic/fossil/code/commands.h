@@ -35,7 +35,6 @@
 #include "remove.h"
 #include "rename.h"
 #include "create.h"
-#include "cryptic.h"
 #include "search.h"
 #include "archive.h"
 #include "compare.h"
@@ -52,4 +51,4 @@
 #include "link.h"
 #include "dedupe.h"
 
-#endif /* FOSSIL_APP_CODE_H */
+#endif /* FOSSIL_APP_COMMANDS_H */
