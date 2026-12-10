@@ -106,11 +106,18 @@ int fossil_shark_dedupe(
                 continue;
             }
 
-            fossil_cryptic_hash_compute(
-                "xor", "auto", "hex",
-                file_hash, sizeof(file_hash),
-                buffer, obj->size
-            );
+            uint8_t digest[32];
+            if (fossil_cryptic_hash_sha256(buffer, obj->size, digest) != 0) {
+                free(buffer);
+                continue;
+            }
+
+            static const char hex[] = "0123456789abcdef";
+            for (size_t j = 0; j < sizeof(digest); ++j) {
+                file_hash[j * 2] = hex[digest[j] >> 4];
+                file_hash[j * 2 + 1] = hex[digest[j] & 0x0f];
+            }
+            file_hash[sizeof(digest) * 2] = '\0';
 
             free(buffer);
         } else {
