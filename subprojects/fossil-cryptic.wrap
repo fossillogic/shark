@@ -1,6 +1,6 @@
 [wrap-git]
 url = https://github.com/fossillogic/fossil-cryptic.git
-revision = v1.0.0
+revision = v1.0.2
 
 [provide]
 dependency_names = fossil-cryptic

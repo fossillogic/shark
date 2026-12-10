@@ -560,16 +560,6 @@ int fossil_shark_help(ccstring command, ccstring ask, bool show_examples, bool f
             fossil_io_printf("  {cyan,bold}-d, --delimiter <c>{normal} Custom delimiter\n");
             fossil_io_printf("  {cyan,bold}--dry-run{normal}           Preview split\n");
         }
-        else if (fossil_io_cstring_equals(command, "cryptic"))
-        {
-            fossil_io_printf("{blue,bold,underline}Usage:{normal} {green}cryptic [options] <text>{normal}\n");
-            fossil_io_printf("{blue,bold,underline}Options:{normal}\n");
-            fossil_io_printf("  {cyan,bold}-e, --encode{normal}        Encode text\n");
-            fossil_io_printf("  {cyan,bold}-d, --decode{normal}        Decode text\n");
-            fossil_io_printf("  {cyan,bold}-c, --cipher <type>{normal} Cipher type: caesar, vigenere, base64, base32,\n");
-            fossil_io_printf("                        binary, morse, baconian, railfence, haxor,\n");
-            fossil_io_printf("                        leet, rot13, atbash\n");
-        }
         else if (fossil_io_cstring_equals(command, "dedupe"))
         {
             fossil_io_printf("{blue,bold,underline}Usage:{normal} {green}dedupe [options] <dir>{normal}\n");
@@ -695,8 +685,6 @@ int fossil_shark_help(ccstring command, ccstring ask, bool show_examples, bool f
                 fossil_io_printf("  {cyan,bold}shark introspect --type --media fson report.pdf{normal}\n");
             else if (fossil_io_cstring_equals(command, "grammar"))
                 fossil_io_printf("  {cyan,bold}shark grammar --check --tone notes.txt{normal}\n");
-            else if (fossil_io_cstring_equals(command, "cryptic"))
-                fossil_io_printf("  {cyan,bold}shark cryptic --encode --cipher caesar \"Hello, World!\"{normal}\n");
             else if (fossil_io_cstring_equals(command, "split"))
                 fossil_io_printf("  {cyan,bold}shark split -l 1000 --prefix part_ bigfile.txt{normal}\n");
             else if (fossil_io_cstring_equals(command, "dedupe"))

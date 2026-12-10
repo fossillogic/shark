@@ -259,14 +259,19 @@ int fossil_shark_archive(ccstring path, bool create, bool extract,
     fossil_sys_memory_zero(log_filename, 1024);
     fossil_fpath_create_path_safe(log_filename, 1024, sanitized_path, ".archive.log");
 
-    // Compute a hash of the archive path for logging (for traceability)
-    char hash_buf[128];
-    fossil_sys_memory_zero(hash_buf, sizeof(hash_buf));
-    if (fossil_cryptic_hash_compute(
-            "xxhash64", "u64", "hex",
-            hash_buf, sizeof(hash_buf),
-            sanitized_path, fossil_io_cstring_length(sanitized_path)) == 0)
+    // Compute a BLAKE2b-256 hash of the archive path for logging.
+    uint8_t hash[32];
+    char hash_buf[65];
+    static const char hex[] = "0123456789abcdef";
+    if (fossil_cryptic_hash_blake2b_256(
+            sanitized_path, fossil_io_cstring_length(sanitized_path), hash) == 0)
     {
+        for (size_t i = 0; i < sizeof(hash); ++i)
+        {
+            hash_buf[i * 2] = hex[hash[i] >> 4];
+            hash_buf[i * 2 + 1] = hex[hash[i] & 0x0f];
+        }
+        hash_buf[64] = '\0';
         fossil_io_printf("{magenta}Archive path hash: %s{normal}\n", hash_buf);
     }
 
