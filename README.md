@@ -106,7 +106,6 @@ Ensure you have the following installed before starting:
 | `rewrite` | Modify file contents or metadata. | `-a`, `--append` (append)<br>`--in-place` (edit in place)<br>`--access-time` (update atime)<br>`--mod-time` (update mtime)<br>`--size <n>` (set file size) |
 | `introspect` | Examine file contents/type/meta. | `--head <n>` (first n lines)<br>`--tail <n>` (last n lines)<br>`--count` (lines, words, bytes)<br>`--line` (total lines only)<br>`--size` (file size in bytes and human-readable)<br>`--time` (timestamps: modified, created, accessed)<br>`--type` (detect and display file type)<br>`--find <pattern>` (search for string or pattern)<br>`--media` (media format output text/fson/json) |
 | `grammar` | Analyze/correct grammar/style via SOAP API. | `--check` (analyze grammar & style)<br>`--correct` (apply grammar correction)<br>`--sanitize` (clean unsafe language)<br>`--suggest` (improvement suggestions)<br>`--summarize` (concise summary)<br>`--score` (readability/clarity/quality scores)<br>`--tone` (detect tone)<br>`--detect <type>` (detect traits: `conspiracy`, `spam`, `ragebait`, `clickbait`, `bot`, `marketing`, `technobabble`, `hype`, `political`, `offensive`, `misinfo`, `brain_rot`, `formal`, `casual`, `sarcasm`, `neutral`, `aggressive`, `emotional`, `passive`, `snowflake`, `redundant`, `poor_cohesion`, `repeated_words`)<br>`--reflow-width <n>` (reflow to width)<br>`--capitalize <mode>` (sentence-case or title-case)<br>`--format` (pretty-print with indentation)<br>`--declutter` (repair whitespace & word boundaries)<br>`--punctuate` (normalize punctuation) |
-| `cryptic` | Encode or decode text using various ciphers. | `-e`, `--encode` (encode text)<br>`-d`, `--decode` (decode text)<br>`-c`, `--cipher <type>` (cipher: `caesar`, `vigenere`, `base64`, `base32`, `binary`, `morse`, `baconian`, `railfence`, `haxor`, `leet`, `rot13`, `atbash`) |
 | `split` | Split files into smaller segments. | `-l`, `--lines <n>` (split by line count)<br>`-b`, `--bytes <n>` (split by byte size)<br>`-n`, `--number <n>` (number of segments)<br>`-p`, `--prefix <name>` (output prefix)<br>`-s`, `--suffix <n>` (suffix digits)<br>`--numeric-suffix` (use numeric suffix)<br>`-d`, `--delimiter <char>` (custom delimiter)<br>`--dry-run` (preview split) |
 | `perm` | Adjust or view file/directory permissions. | `--user <name>` (user-specific)<br>`--group <name>` (group-specific)<br>`--file <path>` (target file/directory)<br>`--grant <perm>` (add permission)<br>`--revoke <perm>` (remove permission)<br>`--list` (show current permissions)<br>`--recursive` (apply to all nested files/dirs) |
 | `undo` | Revert previous file operations (move, copy, rename, remove). | `--last <n>` (revert last n operations)<br>`--file <path>` (specific target)<br>`--interactive` (confirm each undo)<br>`--dry-run` (preview undo) |
@@ -149,7 +148,6 @@ Ensure you have the following installed before starting:
 | `shark rewrite -a --in-place log.txt "New entry"` | Append new entry to log file in-place. |
 | `shark introspect --head 20 --tail 5 --type data.csv` | Show first 20 and last 5 lines, detect file type. |
 | `shark grammar --check --tone --score notes.txt` | Run grammar check, detect tone, display readability scores. |
-| `shark cryptic -e -c caesar "hello"` | Encode text using Caesar cipher. |
 | `shark split -l 100 -p chunk_ large_file.txt` | Split file into chunks of 100 lines with "chunk_" prefix. |
 | `shark perm --file script.sh --grant +x` | Grant execute permission to a file. |
 | `shark undo --file important.txt --interactive` | Interactively undo changes to a specific file. |
@@ -181,7 +179,6 @@ Below is a comparison between **Shark commands** and their traditional equivalen
 | `shark rewrite` | `sed`, `truncate`, `touch` | Modify file contents or metadata including timestamps and size. |
 | `shark introspect` | `head`, `tail`, `wc`, `file`, `stat` | Inspect file contents, type, and metadata with structured output. |
 | `shark grammar` | *(no direct CLI equivalent)* | AI-assisted grammar, style, and tone analysis with multiple detection traits. |
-| `shark cryptic` | *(no direct CLI equivalent)* | Encode or decode text using classic and modern ciphers. |
 | `shark split` | `split` | Split files into segments by lines, bytes, or count with custom naming. |
 | `shark perm` | `chmod`, `chown`, `ls -l` | View and modify file permissions with recursive and user/group controls. |
 | `shark undo` | *(no direct equivalent)* | Revert previous file operations safely with history tracking. |
