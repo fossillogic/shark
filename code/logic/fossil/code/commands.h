@@ -51,4 +51,5 @@
 #include "link.h"
 #include "dedupe.h"
 
+
 #endif /* FOSSIL_APP_COMMANDS_H */
